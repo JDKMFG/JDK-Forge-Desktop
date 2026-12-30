@@ -1,0 +1,93 @@
+{
+  "name": "jdk-forge-desktop",
+  "productName": "JDK Forge",
+  "version": "0.0.0",
+  "description": "JDK Forge: design, test and make anything. Desktop app that keeps itself up to date.",
+  "main": "main.js",
+  "author": "JDK Manufacturing",
+  "license": "UNLICENSED",
+  "private": true,
+  "jdkForge": {
+    "pageNeedsShellApi": 1
+  },
+  "scripts": {
+    "prepare-page": "node scripts/prepare.js",
+    "start": "node scripts/prepare.js && electron .",
+    "test": "node test/updater.test.js && node test/main.smoke.js",
+    "dist": "node scripts/prepare.js && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.8.0"
+  },
+  "build": {
+    "appId": "com.jdkmanufacturing.forge",
+    "productName": "JDK Forge",
+    "copyright": "JDK Manufacturing",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "app/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "forge",
+        "name": "JDK Forge project",
+        "description": "JDK Forge project",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "JDK-Forge-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.graphics-design",
+      "artifactName": "JDK-Forge-${version}-mac-${arch}.${ext}",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Graphics",
+      "artifactName": "JDK-Forge-${version}-linux-${arch}.${ext}"
+    }
+  }
+}
